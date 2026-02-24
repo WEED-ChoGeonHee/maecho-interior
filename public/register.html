@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="MAECHO - 회원가입">
+    <title>MAECHO - 회원가입</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-mark">🏠</div>
+                <h1>MAECHO</h1>
+                <p>새 계정을 만들어보세요</p>
+            </div>
+            <form id="registerForm">
+                <div class="field">
+                    <label for="username">아이디</label>
+                    <input type="text" id="username" class="input" placeholder="사용할 아이디" required minlength="2"
+                        autocomplete="username">
+                </div>
+                <div class="field">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" class="input" placeholder="이메일 주소" required autocomplete="email">
+                </div>
+                <div class="field">
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" class="input" placeholder="비밀번호 (4자 이상)" required minlength="4"
+                        autocomplete="new-password">
+                </div>
+                <div class="field">
+                    <label for="confirmPassword">비밀번호 확인</label>
+                    <input type="password" id="confirmPassword" class="input" placeholder="비밀번호를 다시 입력하세요" required
+                        autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn">회원가입</button>
+            </form>
+            <div class="auth-footer">
+                이미 계정이 있으신가요? <a href="/index.html">로그인</a>
+            </div>
+        </div>
+    </div>
+    <div class="toast-wrap" id="toastContainer"></div>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (document.getElementById('password').value !== document.getElementById('confirmPassword').value) { showToast('비밀번호가 일치하지 않습니다.', 'error'); return }
+            const btn = document.getElementById('registerBtn'); btn.disabled = true; btn.textContent = '가입 중...';
+            try {
+                const r = await fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: document.getElementById('username').value, email: document.getElementById('email').value, password: document.getElementById('password').value }) });
+                const d = await r.json();
+                if (r.ok) { showToast('회원가입 성공!', 'success'); setTimeout(() => window.location.href = '/dashboard.html', 800) }
+                else showToast(d.error || '회원가입 실패', 'error');
+            } catch (e) { showToast('서버 연결 실패', 'error') }
+            finally { btn.disabled = false; btn.textContent = '회원가입' }
+        });
+    </script>
+</body>
+
+</html>

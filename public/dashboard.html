@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="MAECHO - 대시보드">
+    <title>MAECHO - 대시보드</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="brand-mark">🏠</div>
+                <span>MAECHO</span>
+            </div>
+            <div class="nav-right">
+                <div class="nav-user"><span>👤</span> <span id="currentUser">-</span></div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()">로그아웃</button>
+            </div>
+        </nav>
+        <div class="page-content">
+            <div class="section-head">
+                <h2>📁 내 프로젝트</h2>
+                <button class="btn btn-primary" onclick="openCreateModal()">＋ 새 프로젝트</button>
+            </div>
+            <div id="projectGrid" class="grid grid-cols-auto"></div>
+            <div id="emptyState" class="empty" style="display:none">
+                <div class="empty-icon">📂</div>
+                <h3>프로젝트가 없습니다</h3>
+                <p>새 프로젝트를 만들어 실내 디자인 작업을 시작하세요.</p>
+                <button class="btn btn-primary" style="margin-top:20px" onclick="openCreateModal()">＋ 첫 번째 프로젝트</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Modal -->
+    <div class="modal-bg" id="projectModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="modalTitle">새 프로젝트</h3>
+                <button class="modal-x" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <label for="projectName">프로젝트 이름 *</label>
+                    <input type="text" id="projectName" class="input" placeholder="예: 강남뱅뱅사거리" required>
+                </div>
+                <div class="field">
+                    <label for="projectAddress">주소</label>
+                    <input type="text" id="projectAddress" class="input" placeholder="현장 주소">
+                </div>
+                <div class="field">
+                    <label for="projectDesc">설명</label>
+                    <textarea id="projectDesc" class="input" placeholder="프로젝트 설명 (선택)" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost" onclick="closeModal()">취소</button>
+                <button class="btn btn-primary" id="submitBtn" onclick="submitProject()">생성</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal-bg" id="deleteModal">
+        <div class="modal-box" style="max-width:380px">
+            <div class="modal-head">
+                <h3>프로젝트 삭제</h3>
+                <button class="modal-x" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--text-secondary)">정말 삭제하시겠습니까?<br>모든 사진, 도면, 메모가 함께 삭제됩니다.</p>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost" onclick="closeDeleteModal()">취소</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-wrap" id="toastContainer"></div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>
